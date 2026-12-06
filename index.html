@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог македонской классической литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 16px 0;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem; font-weight: 700; color: var(--text-ink);
+      text-decoration: none; white-space: nowrap;
+    }
+    .header-stats {
+      font-size: 0.8125rem; color: var(--text-muted);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border-hairline); }
+    .hero-kicker {
+      font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent-lapis); font-weight: 600; margin: 0 0 12px;
+    }
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem); font-weight: 600;
+      line-height: 1.08; margin: 0 0 16px; max-width: 18ch;
+    }
+    .hero-lead {
+      font-size: 1.05rem; color: var(--text-muted); max-width: 66ch; margin: 0 0 28px;
+    }
+    .toc-nav {
+      display: flex; flex-wrap: wrap; gap: 8px 20px;
+      padding-top: 20px; border-top: 1px solid var(--border-hairline);
+    }
+    .toc-nav a {
+      font-size: 0.875rem; font-weight: 500; color: var(--text-ink);
+      text-decoration: none; padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-nav a:hover { color: var(--accent-lapis); border-bottom-color: var(--accent-lapis); }
+    .catalog-section { padding: 56px 0; border-bottom: 1px solid var(--border-hairline); }
+    .section-header { margin-bottom: 32px; max-width: 72ch; }
+    .section-kicker {
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent-lapis); font-weight: 600; margin: 0 0 6px;
+    }
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 600;
+      margin: 0 0 10px; line-height: 1.15;
+    }
+    .section-desc { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+    .authors-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px; align-items: start;
+    }
+    .author-card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 6px; padding: 24px;
+    }
+    .author-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px; padding-bottom: 14px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem; font-weight: 600; margin: 0 0 4px; line-height: 1.2;
+    }
+    .author-role { margin: 0; font-size: 0.8125rem; color: var(--text-muted); }
+    .author-count {
+      font-family: "JetBrains Mono", monospace; font-size: 0.75rem;
+      color: var(--text-muted); white-space: nowrap;
+    }
+    .author-bio { margin: 0 0 18px; font-size: 0.875rem; color: var(--text-muted); }
+    .works-list { list-style: none; margin: 0; padding: 0; }
+    .work-item { padding: 12px 0; border-top: 1px solid var(--border-hairline); }
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px; padding-right: 10px; margin-left: -10px; margin-right: -10px;
+    }
+    .work-row {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px;
+    }
+    .work-code {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--text-muted);
+    }
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--accent-lapis);
+      text-decoration: none; border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+    .work-link:hover { border-bottom-color: var(--accent-lapis); }
+    .work-meta {
+      font-size: 0.78rem; color: var(--text-muted); margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    .work-summary { margin: 6px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+    .site-footer {
+      padding: 36px 0 48px; font-size: 0.84rem; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    .site-footer a { color: var(--accent-lapis); text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .tabular {
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem;
+      color: var(--text-muted); font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 720px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .header-stats { display: none; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">4 раздела · 10 писателей · 16 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог македонской классической литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке: эпохи и литературные разделы Македонии от национального пробуждения XIX века до современной прозы, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#mk-awakening">Раздел I: Национальное пробуждение</a>
+        <a href="#mk-interwar">Раздел II: Межвоенный период</a>
+        <a href="#mk-postwar">Раздел III: Послевоенная классика</a>
+        <a href="#mk-modern">Раздел IV: Современная проза и поэзия</a>
+      </nav>
+    </section>
+
+    <!-- РАЗДЕЛ I -->
+    <section class="catalog-section" id="mk-awakening">
+      <div class="section-header">
+        <p class="section-kicker">Раздел I · 1850–1910 годы</p>
+        <h2 class="section-title">Национальное пробуждение</h2>
+        <p class="section-desc">Сбор фольклора, первые стихи на народном языке, борьба за признание македонской языковой и культурной самобытности.</p>
+      </div>
+      <div class="authors-grid">
+        <article class="author-card" id="author-miladinov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Константин Миладинов</h3>
+              <p class="author-role">Поэт и собиратель фольклора · <span class="tabular">1830–1862</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Вместе с братом Димитрием собрал знаменитый сборник народных песен. Автор лирического шедевра «Тоска по югу».</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-toga">
+              <div class="work-row">
+                <span class="work-code">МК-01.01</span>
+                <a class="work-link" href="./works/miladinov-toga.html">Тоска по югу</a>
+                <span class="work-meta">1860 · Стихотворение</span>
+              </div>
+              <p class="work-summary">Самое известное македонское стихотворение XIX века. Лирический крик тоски по родине, который до сих пор открывает поэтический фестиваль в Струге.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-misirkov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Крсте Мисирков</h3>
+              <p class="author-role">Филолог и идеолог литературного языка · <span class="tabular">1874–1926</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Автор программной книги «О македонских делах» (1903), заложившей основы современного македонского литературного языка и национального самосознания.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-matters">
+              <div class="work-row">
+                <span class="work-code">МК-01.02</span>
+                <a class="work-link" href="./works/misirkov-matters.html">О македонских делах</a>
+                <span class="work-meta">1903 · Трактат</span>
+              </div>
+              <p class="work-summary">Ключевой текст македонского национального движения. Обоснование самостоятельности македонского языка и народа.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-prlicev">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Григор Прличев</h3>
+              <p class="author-role">Поэт-эпик · <span class="tabular">1830–1893</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Автор эпических поэм, писавший сначала на греческом, затем перешедший к македонским темам. Один из самых образованных людей своего времени.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-serdar">
+              <div class="work-row">
+                <span class="work-code">МК-01.03</span>
+                <a class="work-link" href="./works/prlicev-serdar.html">Сердар</a>
+                <span class="work-meta">1860 · Эпическая поэма</span>
+              </div>
+              <p class="work-summary">Эпическая поэма о борьбе против османского владычества. Написана под влиянием Гомера и народного эпоса.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ II -->
+    <section class="catalog-section" id="mk-interwar">
+      <div class="section-header">
+        <p class="section-kicker">Раздел II · 1930–1945 годы</p>
+        <h2 class="section-title">Межвоенный период</h2>
+        <p class="section-desc">Первые книги стихов на македонском языке. Социальная поэзия, революционный пафос и рождение современной македонской лирики.</p>
+      </div>
+      <div class="authors-grid">
+        <article class="author-card" id="author-racin">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Кочо Рацин</h3>
+              <p class="author-role">Отец современной македонской поэзии · <span class="tabular">1908–1943</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Автор первой книги стихов на македонском языке. Социальный поэт, коммунист, погибший в партизанском отряде. Символ македонской литературы XX века.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-dawns">
+              <div class="work-row">
+                <span class="work-code">МК-02.01</span>
+                <a class="work-link" href="./works/racin-dawns.html">Белые зори</a>
+                <span class="work-meta">1939 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Первая книга стихов на македонском языке. Социальная лирика о труде, бедности и надежде. Основополагающий текст современной македонской поэзии.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-nedelkovski">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Коле Неделковски</h3>
+              <p class="author-role">Поэт-революционер · <span class="tabular">1912–1941</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Поэт, писавший в эмиграции в Болгарии. Погиб в Софии. Его стихи полны революционного пафоса и любви к родине.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-gun">
+              <div class="work-row">
+                <span class="work-code">МК-02.02</span>
+                <a class="work-link" href="./works/nedelkovski-gun.html">Пушка</a>
+                <span class="work-meta">1940 · Поэма</span>
+              </div>
+              <p class="work-summary">Революционная поэма о борьбе за свободу. Один из самых сильных текстов межвоенной македонской поэзии.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ III -->
+    <section class="catalog-section" id="mk-postwar">
+      <div class="section-header">
+        <p class="section-kicker">Раздел III · 1945–1970 годы</p>
+        <h2 class="section-title">Послевоенная классика</h2>
+        <p class="section-desc">После признания македонского языка и создания республики литература переживает бурный расцвет. Формируется канон современной македонской поэзии и прозы.</p>
+      </div>
+      <div class="authors-grid">
+        <article class="author-card" id="author-koneski">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Блаже Конески</h3>
+              <p class="author-role">Поэт, лингвист, кодификатор языка · <span class="tabular">1921–1993</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Центральная фигура македонской культуры XX века. Поэт, филолог, один из создателей современного литературного языка. Академик.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-land">
+              <div class="work-row">
+                <span class="work-code">МК-03.01</span>
+                <a class="work-link" href="./works/koneski-land.html">Земля и любовь</a>
+                <span class="work-meta">1948 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Ранний поэтический сборник, соединяющий патриотические мотивы с тонкой лирикой природы и любви.</p>
+            </li>
+            <li class="work-item" id="work-stern">
+              <div class="work-row">
+                <span class="work-code">МК-03.02</span>
+                <a class="work-link" href="./works/koneski-stern.html">Стерня</a>
+                <span class="work-meta">1961 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Зрелая лирика Конеского. Размышления о языке, времени, смерти и памяти народа.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-sopov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Ацо Шопов</h3>
+              <p class="author-role">Крупнейший македонский поэт · <span class="tabular">1923–1982</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Один из самых значительных поэтов Югославии. Его лирика соединяет военный опыт, экзистенциальную глубину и мощную метафору.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-verses">
+              <div class="work-row">
+                <span class="work-code">МК-03.03</span>
+                <a class="work-link" href="./works/sopov-verses.html">Стихи</a>
+                <span class="work-meta">1944 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Первый сборник Шопова, написанный в партизанских отрядах. Голос поколения, прошедшего войну.</p>
+            </li>
+            <li class="work-item" id="work-nonbeing">
+              <div class="work-row">
+                <span class="work-code">МК-03.04</span>
+                <a class="work-link" href="./works/sopov-nonbeing.html">Небытие</a>
+                <span class="work-meta">1970 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Философская лирика зрелого Шопова. Размышления о смерти, любви и смысле существования.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-janevski">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Славко Яневский</h3>
+              <p class="author-role">Автор первого македонского романа · <span class="tabular">1920–2000</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Поэт и прозаик. Автор первого романа на македонском языке. Создатель эпических полотен о македонской истории и судьбе.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-village">
+              <div class="work-row">
+                <span class="work-code">МК-03.05</span>
+                <a class="work-link" href="./works/janevski-village.html">Село за семью ясенями</a>
+                <span class="work-meta">1952 · Роман</span>
+              </div>
+              <p class="work-summary">Первый роман на македонском языке. История деревни и её жителей в переломные годы.</p>
+            </li>
+            <li class="work-item" id="work-kukulino">
+              <div class="work-row">
+                <span class="work-code">МК-03.06</span>
+                <a class="work-link" href="./works/janevski-kukulino.html">Кукулино</a>
+                <span class="work-meta">1987 · Роман</span>
+              </div>
+              <p class="work-summary">Эпический роман о вымышленном городе Кукулино — метафора македонской истории и судьбы.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ IV -->
+    <section class="catalog-section" id="mk-modern">
+      <div class="section-header">
+        <p class="section-kicker">Раздел IV · 1960–2000 годы</p>
+        <h2 class="section-title">Современная проза и поэзия</h2>
+        <p class="section-desc">Македонская литература выходит на международную арену. Психологическая проза, магический реализм и мощная лирика нового поколения.</p>
+      </div>
+      <div class="authors-grid">
+        <article class="author-card" id="author-cingo">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Живко Чинго</h3>
+              <p class="author-role">Мастер короткой прозы · <span class="tabular">1935–1987</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Один из самых оригинальных македонских прозаиков. Создатель вымышленной страны Пасквелия — пространства, где сталкиваются традиция и революция.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-paskvelija">
+              <div class="work-row">
+                <span class="work-code">МК-04.01</span>
+                <a class="work-link" href="./works/cingo-paskvelija.html">Пасквелия</a>
+                <span class="work-meta">1962 · Сборник рассказов</span>
+              </div>
+              <p class="work-summary">Цикл рассказов о вымышленной стране Пасквелия. Столкновение старого мира и новой революционной реальности.</p>
+            </li>
+            <li class="work-item" id="work-new-paskvelija">
+              <div class="work-row">
+                <span class="work-code">МК-04.02</span>
+                <a class="work-link" href="./works/cingo-new.html">Новая Пасквелия</a>
+                <span class="work-meta">1965 · Сборник рассказов</span>
+              </div>
+              <p class="work-summary">Продолжение саги о Пасквелии. Ещё более острая и фантасмагорическая картина общества в эпоху перемен.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-andreevski">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Петре М. Андреевский</h3>
+              <p class="author-role">Романист и поэт · <span class="tabular">1934–2006</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Автор мощных исторических и психологических романов. Один из самых переводимых македонских писателей.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-pirey">
+              <div class="work-row">
+                <span class="work-code">МК-04.03</span>
+                <a class="work-link" href="./works/andreevski-pirey.html">Пырей</a>
+                <span class="work-meta">1980 · Роман</span>
+              </div>
+              <p class="work-summary">Эпический роман о судьбе македонской семьи в XX веке. Один из главных романов современной македонской литературы.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-matevski">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Матея Матевский</h3>
+              <p class="author-role">Поэт и эссеист · <span class="tabular">1929–2018</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Крупный поэт, переводчик и общественный деятель. Его лирика отличается философской глубиной и формальным совершенством.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-rains">
+              <div class="work-row">
+                <span class="work-code">МК-04.04</span>
+                <a class="work-link" href="./works/matevski-rains.html">Дожди</a>
+                <span class="work-meta">1956 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Ранний сборник, принёсший Матевскому признание. Лирика природы, времени и человеческой бренности.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание македонской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
